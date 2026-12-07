@@ -148,6 +148,7 @@ if (window.LANG_SWITCH_ENABLED) {
   });
   applyLang(root.getAttribute('lang') === 'es' ? 'es' : 'en');
 }
+root.classList.remove('i18n-pending');   // set by theme-init.js while texts are swapped
 
 /* ── Theme toggle (same key as acscicomp.com) ─────── */
 const themeBtn = document.getElementById('theme-toggle');

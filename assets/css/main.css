@@ -1,3 +1,42 @@
+/* ── Fonts (self-hosted, latin subset; license: assets/fonts/OFL.txt) ── */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/space-grotesk-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/space-grotesk-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched fallback so text keeps its size while Space Grotesk loads.
+   Same values as acscicomp.com; checked on this page (font-swap CLS ≤ 0.02 at
+   360–412 px, EN and ES). unicode-range is limited to latin so symbols such as
+   arrows keep falling back to system-ui as before. */
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 111.3%;
+  ascent-override: 88.4%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ── Theme tokens (same as acscicomp.com) ────────────────── */
 :root {
   --bg:       #0f1117;
@@ -41,7 +80,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 body {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
   background: var(--bg); color: var(--text);
   font-size: 16px; line-height: 1.7; overflow-x: hidden;
   transition: background 0.3s, color 0.3s;
@@ -57,6 +96,9 @@ a:hover { text-decoration: underline; }
   border-radius: 0 0 8px 8px; font-size: 14px; font-weight: 600; transition: top 0.2s;
 }
 .skip-link:focus { top: 0; }
+main:focus { outline: none; }
+/* Set by theme-init.js only when a non-English language is saved; removed by main.js */
+.i18n-pending body { visibility: hidden; }
 
 /* ── Navbar ───────────────────────────────────────────── */
 nav {
@@ -131,7 +173,7 @@ h2 + .steps, h2 + .notice, h2 + .faq { margin-top: 32px; }
 .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); text-decoration: none; }
 .btn-ghost { font-weight: 500; color: var(--muted); border: 1px solid var(--border); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); text-decoration: none; }
-.typewriter-wrap { margin: 44px 0 0; font-family: 'Space Grotesk', monospace; font-size: 13px; color: var(--muted); min-height: 1.7em; overflow-wrap: anywhere; }
+.typewriter-wrap { margin: 44px 0 0; font-family: 'Space Grotesk', 'Space Grotesk Fallback', monospace; font-size: 13px; color: var(--muted); min-height: 1.7em; overflow-wrap: anywhere; }
 .typewriter-prompt { color: var(--accent2); margin-right: 6px; }
 #typewriter { color: var(--text); }
 .cursor { display: inline-block; width: 2px; height: 14px; background: var(--accent); margin-left: 2px; vertical-align: middle; animation: blink 1s step-end infinite; }
@@ -265,6 +307,11 @@ footer a:hover { color: var(--accent); }
 }
 @media (max-width: 420px) {
   .nav-logo-sub { display: none; }
+}
+/* The longest typewriter command wraps to two lines below ~345px:
+   reserve both lines so the content underneath never jumps. */
+@media (max-width: 359px) {
+  .typewriter-wrap { min-height: 3.4em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
