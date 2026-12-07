@@ -140,7 +140,7 @@ if (window.LANG_SWITCH_ENABLED) {
   const langBtn = document.getElementById('lang-toggle');
   langBtn.disabled = false;
   langBtn.title = '';
-  langBtn.setAttribute('aria-label', 'Change language / Cambiar idioma');
+  langBtn.setAttribute('aria-label', 'EN / ES — Change language / Cambiar idioma');
   langBtn.addEventListener('click', () => {
     const next = root.getAttribute('lang') === 'es' ? 'en' : 'es';
     try { localStorage.setItem('acscicomp-lang', next); } catch (e) {}
